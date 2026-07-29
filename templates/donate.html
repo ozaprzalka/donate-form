@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Support Avaaz</title>
+</head>
+<body>
+  <h1>Make a donation</h1>
+
+  <form id="donate-form">
+    <label>Amount
+      <input id="amount" type="number" step="1" value="25" />
+    </label>
+
+    <label>Currency
+      <select id="currency">
+        <option value="EUR">EUR</option>
+        <option value="USD">USD</option>
+        <option value="GBP">GBP</option>
+      </select>
+    </label>
+
+    <fieldset>
+      <legend>Frequency</legend>
+      <label><input type="radio" name="interval" value="one_time" checked /> One time</label>
+      <label><input type="radio" name="interval" value="month" /> Monthly</label>
+    </fieldset>
+
+    <label>Email
+      <input id="email" type="email" />
+    </label>
+
+    <button type="submit">Donate</button>
+  </form>
+
+  <p id="error" role="alert" hidden></p>
+
+  <script src="/static/donate.js"></script>
+</body>
+</html>
