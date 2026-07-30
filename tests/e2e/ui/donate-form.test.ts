@@ -84,12 +84,12 @@ test.describe("Donation form", () => {
 	test("Donation form succeeds after correcting validation errors", async ({ donatePage, page }) => {
 		await donatePage.fillForm("01", "test@example");
 		await donatePage.currencyDropdown.selectOption("USD");
-		await donatePage.monthlyRadio.check();
+        await donatePage.selectDonationType("monthly");
 		await donatePage.donateButton.click();
 		await expect(donatePage.amountError).toBeVisible();
 		await donatePage.fillForm("100", "test@example.com");
 		await donatePage.currencyDropdown.selectOption("GBP");
-		await donatePage.oneTimeRadio.check();
+		await donatePage.selectDonationType("one_time");
 		await donatePage.donateButton.click();
 		await expect(page).toHaveURL(/\/thanks\?id=ch_\d+/);
 	});
